@@ -2,21 +2,68 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 关键：添加viewport-fit=cover适配刘海屏，保证全屏显示 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>马年新春祝福</title>
     <style>
         *{margin:0;padding:0;box-sizing:border-box;font-family:'Microsoft YaHei',sans-serif}
-        /* 背景改为深红色 */
-        body{background:#8B0000;color:#fff;overflow:hidden;height:100vh;display:flex;align-items:center;justify-content:center}
-        .container{text-align:center;max-width:700px;padding:20px;z-index:1}
-        h1{font-size:36px;color:#ffd700;margin-bottom:20px;opacity:0;animation:fadeIn 1s forwards}
-        .text{font-size:20px;line-height:1.8;margin:10px 0;opacity:0}
+        body{
+            background:#8B0000;
+            color:#fff;
+            overflow:hidden;
+            height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding: 0 15px; /* 左右留白，避免文字贴边 */
+        }
+        .container{
+            text-align:center;
+            max-width:500px; /* 限制最大宽度，大屏不模糊 */
+            width:100%; /* 小屏占满宽度 */
+            z-index:1;
+        }
+        /* 响应式标题：手机上24-30px，大屏不超32px */
+        h1{
+            font-size: clamp(24px, 7vw, 32px); 
+            color:#ffd700;
+            margin-bottom:15px;
+            opacity:0;
+            animation:fadeIn 1s forwards
+        }
+        /* 响应式正文：手机上14-18px，大屏不超20px */
+        .text{
+            font-size: clamp(14px, 5vw, 18px);
+            line-height:1.8;
+            margin:8px 0;
+            opacity:0;
+        }
         .t1{animation:fadeIn 1s .5s forwards}
         .t2{animation:fadeIn 1s 1.2s forwards}
         .t3{animation:fadeIn 1s 1.9s forwards}
         .t4{animation:fadeIn 1s 2.6s forwards}
-        .ma{font-size:22px;color:#ff6a00;font-weight:bold;margin:20px 0;opacity:0;animation:fadeIn 1s 3.3s forwards}
-        .btn{margin-top:30px;padding:12px 30px;background:#ff4400;color:#fff;border:none;border-radius:30px;font-size:16px;cursor:pointer;opacity:0;animation:fadeIn 1s 4s forwards}
+        /* 响应式马年文案：手机上16-20px */
+        .ma{
+            font-size: clamp(16px, 5.5vw, 20px);
+            color:#ff6a00;
+            font-weight:bold;
+            margin:15px 0;
+            opacity:0;
+            animation:fadeIn 1s 3.3s forwards
+        }
+        /* 响应式按钮：字体和内边距适配手机 */
+        .btn{
+            margin-top:25px;
+            padding:10px 25px;
+            background:#ff4400;
+            color:#fff;
+            border:none;
+            border-radius:30px;
+            font-size: clamp(14px, 4.5vw, 16px);
+            cursor:pointer;
+            opacity:0;
+            animation:fadeIn 1s 4s forwards
+        }
         @keyframes fadeIn{to{opacity:1}}
         .fireworks{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none}
     </style>
@@ -29,9 +76,7 @@
     <div class="text t2">学业有成，前路坦荡，所有努力都有回响</div>
     <div class="text t3">生活无烦恼，心里有光亮，身边有温暖</div>
     <div class="ma t4">🐎 马年一马当先，万事皆可期待</div>
-    <!-- 落款改为“来自芝～的祝福” -->
     <div class="text t3">来自芝～的祝福 ✨</div>
-    <!-- 按钮文字改为“戳戳我放烟花” -->
     <button class="btn" onclick="window.open('blessing.html', '_blank')">戳戳我放烟花</button>
 </div>
 
