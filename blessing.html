@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致曹欣芝的祝福</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Microsoft YaHei',sans-serif}
+        /* 背景改为深红色，和首页统一 */
+        body{background:#8B0000;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden}
+        .wrapper{z-index:2;position:relative}
+        h2{font-size:36px;color:#ffd700;margin-bottom:40px;text-shadow:0 0 15px #ffd700;opacity:0;animation:fadeIn 1.5s forwards}
+        .blessing{font-size:22px;line-height:2.5;margin:15px 0;color:#f0f0f0;text-shadow:0 0 10px rgba(255, 215, 0, 0.5);opacity:0;transform:translateY(20px)}
+        .b1{animation:fadeUp 1.5s 1s forwards}
+        .b2{animation:fadeUp 1.5s 2s forwards}
+        .b3{animation:fadeUp 1.5s 3s forwards}
+        .b4{animation:fadeUp 1.5s 4s forwards}
+        .fireworks{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+        @keyframes fadeIn{
+            from{opacity:0;}
+            to{opacity:1;}
+        }
+        @keyframes fadeUp{
+            from{opacity:0;transform:translateY(20px);}
+            to{opacity:1;transform:translateY(0);}
+        }
+    </style>
+</head>
+<body>
+<canvas class="fireworks"></canvas>
+
+<div class="wrapper">
+    <h2>To: 曹欣芝</h2>
+    <div class="blessing b1">希望你新的一年，平平安安，快快乐乐。</div>
+    <div class="blessing b2">日子像烟花一样灿烂，熠熠生辉。</div>
+    <div class="blessing b3">在奔赴未来的路上，永远好运相伴。</div>
+    <div class="blessing b4">芝芝🩷新的一年，要更幸福哟！</div>
+</div>
+
+<script>
+const canvas = document.querySelector('.fireworks');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function random(min, max) {
+    return Math.random() * (max - min) + min;
+}
+
+class Particle {
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.radius = 2;
+        this.speed = random(1, 3);
+        this.angle = random(0, Math.PI * 2);
+        this.vx = Math.cos(this.angle) * this.speed;
+        this.vy = Math.sin(this.angle) * this.speed;
+        this.alpha = 1;
+        this.color = `hsl(${random(0, 360)}, 100%, 65%)`;
+    }
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.02;
+        this.alpha -= 0.015;
+    }
+    draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+}
+
+let particles = [];
+
+function createFirework() {
+    const x = random(canvas.width * 0.2, canvas.width * 0.8);
+    const y = random(canvas.height * 0.1, canvas.height * 0.4);
+    
+    for (let i = 0; i < 50; i++) {
+        particles.push(new Particle(x, y));
+    }
+}
+
+function animate() {
+    ctx.fillStyle = 'rgba(139, 0, 0, 0.2)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.update();
+        p.draw();
+        
+        if (p.alpha <= 0) {
+            particles.splice(i, 1);
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+setInterval(createFirework, 600);
+
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>

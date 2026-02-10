@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马年新春祝福</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Microsoft YaHei',sans-serif}
+        /* 背景改为深红色 */
+        body{background:#8B0000;color:#fff;overflow:hidden;height:100vh;display:flex;align-items:center;justify-content:center}
+        .container{text-align:center;max-width:700px;padding:20px;z-index:1}
+        h1{font-size:36px;color:#ffd700;margin-bottom:20px;opacity:0;animation:fadeIn 1s forwards}
+        .text{font-size:20px;line-height:1.8;margin:10px 0;opacity:0}
+        .t1{animation:fadeIn 1s .5s forwards}
+        .t2{animation:fadeIn 1s 1.2s forwards}
+        .t3{animation:fadeIn 1s 1.9s forwards}
+        .t4{animation:fadeIn 1s 2.6s forwards}
+        .ma{font-size:22px;color:#ff6a00;font-weight:bold;margin:20px 0;opacity:0;animation:fadeIn 1s 3.3s forwards}
+        .btn{margin-top:30px;padding:12px 30px;background:#ff4400;color:#fff;border:none;border-radius:30px;font-size:16px;cursor:pointer;opacity:0;animation:fadeIn 1s 4s forwards}
+        @keyframes fadeIn{to{opacity:1}}
+        .fireworks{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none}
+    </style>
+</head>
+<body>
+<canvas class="fireworks"></canvas>
+<div class="container">
+    <h1>🧨 马年新春快乐</h1>
+    <div class="text t1">新的一年，愿你万事顺意，平安喜乐</div>
+    <div class="text t2">学业有成，前路坦荡，所有努力都有回响</div>
+    <div class="text t3">生活无烦恼，心里有光亮，身边有温暖</div>
+    <div class="ma t4">🐎 马年一马当先，万事皆可期待</div>
+    <!-- 落款改为“来自芝～的祝福” -->
+    <div class="text t3">来自芝～的祝福 ✨</div>
+    <!-- 按钮文字改为“戳戳我放烟花” -->
+    <button class="btn" onclick="window.open('blessing.html', '_blank')">戳戳我放烟花</button>
+</div>
+
+<script>
+const canvas = document.querySelector('.fireworks');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+class Firework {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height;
+        this.speed = Math.random() * 3 + 3;
+        this.angle = Math.random() * Math.PI - Math.PI / 2;
+        this.vx = Math.cos(this.angle) * this.speed;
+        this.vy = Math.sin(this.angle) * this.speed;
+        this.alpha = 1;
+        this.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+    }
+    update() {
+        this.vy += 0.05;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= 0.01;
+    }
+    draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.restore();
+    }
+}
+
+let fireworks = [];
+setInterval(() => { fireworks.push(new Firework()) }, 300);
+function animate() {
+    ctx.fillStyle = 'rgba(139, 0, 0, 0.1)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    fireworks.forEach((f, i) => {
+        f.update();
+        f.draw();
+        if (f.alpha <= 0) fireworks.splice(i, 1);
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
