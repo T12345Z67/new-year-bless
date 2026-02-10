@@ -2,15 +2,47 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>致曹欣芝的祝福</title>
     <style>
         *{margin:0;padding:0;box-sizing:border-box;font-family:'Microsoft YaHei',sans-serif}
-        /* 背景改为深红色，和首页统一 */
-        body{background:#8B0000;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden}
-        .wrapper{z-index:2;position:relative}
-        h2{font-size:36px;color:#ffd700;margin-bottom:40px;text-shadow:0 0 15px #ffd700;opacity:0;animation:fadeIn 1.5s forwards}
-        .blessing{font-size:22px;line-height:2.5;margin:15px 0;color:#f0f0f0;text-shadow:0 0 10px rgba(255, 215, 0, 0.5);opacity:0;transform:translateY(20px)}
+        body{
+            background:#8B0000;
+            color:#fff;
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            padding: 20px 15px; /* 左右留白，避免文字贴边 */
+            overflow:hidden
+        }
+        .wrapper{
+            z-index:2;
+            position:relative;
+            width:100%;
+            max-width:500px; /* 限制最大宽度 */
+        }
+        /* 响应式标题：手机上22-28px */
+        h2{
+            font-size: clamp(22px, 6.5vw, 28px);
+            color:#ffd700;
+            margin-bottom:25px;
+            text-shadow:0 0 15px #ffd700;
+            opacity:0;
+            animation:fadeIn 1.5s forwards
+        }
+        /* 响应式祝福语：手机上14-18px，行高适配 */
+        .blessing{
+            font-size: clamp(14px, 5vw, 18px);
+            line-height:2.2; /* 减小行高，避免手机屏幕占比过高 */
+            margin:10px 0;
+            color:#f0f0f0;
+            text-shadow:0 0 10px rgba(255, 215, 0, 0.5);
+            opacity:0;
+            transform:translateY(20px)
+        }
         .b1{animation:fadeUp 1.5s 1s forwards}
         .b2{animation:fadeUp 1.5s 2s forwards}
         .b3{animation:fadeUp 1.5s 3s forwards}
